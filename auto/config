@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+lb config noauto \
+	--distribution trixie \
+	--archive-areas "main contrib non-free non-free firmware" \
+	--debian-installer none \
+	--iso-application "Kova Linux" \
+	--iso-volume "Kova Linux" \
+	--image-name kova \
+	--bootappend-live "boot=live components quiet splash hostname=kova username=kova" \
+	"${@}"
