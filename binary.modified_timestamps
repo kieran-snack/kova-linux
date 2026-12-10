@@ -19,8 +19,6 @@ f binary/live/filesystem.squashfs
 d binary/boot
 d binary/boot/grub
 f binary/boot/grub/grub.cfg
-d binary/boot/grub/live-theme
-f binary/boot/grub/live-theme/theme.txt
 d binary/boot/grub/x86_64-efi
 f binary/boot/grub/x86_64-efi/grub.cfg
 f binary/boot/grub/config.cfg
