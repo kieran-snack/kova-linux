@@ -1,0 +1,12 @@
+# Desktop
+kde-plasma-desktop
+sddm
+plasma-nm
+network-manager
+
+# Core apps
+dolphin
+konsole
+kate
+ark
+firefox-esr
