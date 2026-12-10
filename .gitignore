@@ -1,0 +1,10 @@
+cache/
+chroot/
+binary/
+.build/
+*.iso
+*.log
+*.contents
+*.files
+*.packages
+*.hybrid.iso.zsync
