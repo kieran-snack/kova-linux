@@ -1,8 +1,9 @@
-#!/bin/sh
-set -e
+#!/bin/bash
+set -euo pipefail
 
 # ISO path
 ISO="${1:-kova-amd64.hybrid.iso}"
+OVMF="/usr/share/ovmf/OVMF.fd"
 
 # Checking if the ISO is there, printing error and exiting if not :(
 if [ ! -f "$ISO" ]; then
@@ -10,11 +11,25 @@ if [ ! -f "$ISO" ]; then
 	exit 1
 fi
 
-# Run the virtual machine using QEMU
-# KVM enabled, 4GB RAM, 2 CPU cores, using VirtIO VGA @1600x900 with the ISO path
-qemu-system-x86_64 \
-	-enable-kvm \
-	-m 4G \
-	-smp 2 \
-	-device virtio-vga,xres=1600,yres=900 \
+# Arguments for command based on select statement below
+# Default: KVM, 4GB RAM, 2 CPU cores, VirtIO VGA @1600x900, using ISO path
+ARGS=(
+	-enable-kvm
+	-m 4G
+	-smp 2
+	-device virtio-vga,xres=1600,yres=900
 	-cdrom "$ISO"
+)
+
+# UEFI or BIOS?
+PS3="Boot mode (ooh fancy :P): "
+select mode in "BIOS" "UEFI"; do
+	case "$mode" in
+		BIOS) break ;;
+		UEFI) ARGS+=(-bios "$OVMF"); break ;;
+		*) echo "Pick BIOS or UEFI:" ;;
+	esac
+done
+
+# Run the virtual machine using QEMU
+qemu-system-x86_64 "${ARGS[@]}"

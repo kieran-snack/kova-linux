@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+cat > /usr/lib/os-release << 'EOF'
+PRETTY_NAME="Kova Linux 0.1"
+NAME="Kova Linux"
+VERSION_ID="0.1"
+VERSION_CODENAME=trixie
+ID=kova
+ID_LIKE=debian
+HOME_URL="https://github.com/kieran-snack/kova-linux"
+EOF
+
+grep -E '^(IMAGE_ID|BUILD_ID)=' /etc/os-release >> /usr/lib/os-release || true
+ln -sf ../usr/lib/os-release /etc/os-release
+
+cat > /etc/issue << 'EOF'
+Kova Linux \n \1
+
+EOF
