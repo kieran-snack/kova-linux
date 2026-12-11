@@ -9,3 +9,4 @@ binary/
 *.packages
 *.hybrid.iso.zsync
 .last-build-time
+.last-build-time-quick

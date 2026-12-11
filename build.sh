@@ -48,6 +48,20 @@ trap 'printf "${RED}Build failed :( check build.log${RESET}\n"' ERR
 
 cd "$(dirname "$0")"
 
+case "${1:-}" in
+	--quick)
+		CLEAN_ARGS=(--binary)
+		TIME_FILE=".last-build-time-quick"
+		;;
+	"")
+		CLEAN_ARGS=()
+		;;
+	*)
+		echo "Usage: ./build.sh [--quick]"
+		exit 1
+		;;
+esac
+
 LAST=0
 if [ -f "$TIME_FILE" ]; then
     LAST=$(cat "$TIME_FILE")
@@ -60,7 +74,7 @@ printf '\n\0337\033[1;%dr\0338\033[1A' "$((ROWS - 1))"
 spinner &
 SPINNER_PID=$!
 
-sudo lb clean
+sudo lb clean "${CLEAN_ARGS[@]}"
 lb config
 sudo lb build 2>&1 | tee build.log
 
